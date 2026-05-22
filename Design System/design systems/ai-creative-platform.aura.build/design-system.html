@@ -1,0 +1,1209 @@
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Velora — Design System v2</title>
+<script src="assets/resource_3fa48481346f.es"></script>
+<script src="assets/iconify-icon_c867bb11c780.js"></script>
+<link href="assets/css2_9b72e2c84d4b.css" rel="stylesheet"/>
+<style>
+body {
+font-family: 'Inter', sans-serif;
+background-color: #030303;
+color: #e2e8f0;
+overflow-x: hidden;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #030303; }
+::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #374151; }
+::selection { background: rgba(255, 255, 255, 0.2); color: #fff; }
+@keyframes float {
+0%, 100% { transform: translateY(0) rotate(0deg); }
+50% { transform: translateY(-20px) rotate(2deg); }
+}
+@keyframes float-reverse {
+0%, 100% { transform: translateY(0) rotate(0deg); }
+50% { transform: translateY(20px) rotate(-2deg); }
+}
+.anim-float { animation: float 8s ease-in-out infinite; }
+.anim-float-rev { animation: float-reverse 10s ease-in-out infinite; }
+@keyframes marquee {
+0% { transform: translateX(0); }
+100% { transform: translateX(-50%); }
+}
+.anim-marquee { animation: marquee 30s linear infinite; }
+.reveal-item {
+opacity: 0;
+transform: translateY(40px);
+transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-item.is-revealed {
+opacity: 1;
+transform: translateY(0);
+}
+.draw-path {
+stroke-dasharray: 1000;
+stroke-dashoffset: 1000;
+transition: stroke-dashoffset 2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.draw-path.is-drawn { stroke-dashoffset: 0; }
+.tilt-card { transition: transform 0.1s ease-out; transform-style: preserve-3d; }
+.tilt-content { transform: translateZ(30px); }
+.spotlight-wrapper { position: relative; }
+.spotlight-wrapper::before {
+content: "";
+position: absolute;
+inset: -1px;
+background: radial-gradient(400px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(255, 255, 255, 0.08), transparent 40%);
+opacity: 0;
+transition: opacity 0.3s ease;
+z-index: 1;
+pointer-events: none;
+border-radius: inherit;
+}
+.spotlight-wrapper:hover::before { opacity: 1; }
+.pricing-row {
+transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+grid-template-rows: 0fr;
+}
+.pricing-container:hover .pricing-row {
+grid-template-rows: 1fr;
+}
+.pricing-content { overflow: hidden; }
+@keyframes ping-slow {
+0% { transform: scale(1); opacity: 0.8; }
+100% { transform: scale(2.5); opacity: 0; }
+}
+.anim-ring { animation: ping-slow 4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.anim-ring-delayed { animation: ping-slow 4s cubic-bezier(0, 0, 0.2, 1) infinite 2s; }
+.glass-panel {
+background: rgba(10, 10, 10, 0.4);
+backdrop-filter: blur(24px);
+-webkit-backdrop-filter: blur(24px);
+border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.text-gradient {
+background-clip: text;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+</style>
+<style id="hero-ai-styles">
+@keyframes emerald-glow {
+0%, 100% { text-shadow: 0 0 20px rgba(16, 185, 129, 0.2); }
+50% { text-shadow: 0 0 40px rgba(16, 185, 129, 0.4); }
+}
+.emerald-text-glow:hover {
+animation: emerald-glow 2s ease-in-out infinite;
+}
+@keyframes energy-wave {
+0% { transform: translateY(100%) scaleY(1); opacity: 0; }
+50% { opacity: 0.5; }
+100% { transform: translateY(-100%) scaleY(1.5); opacity: 0; }
+}
+@keyframes particle-rise {
+0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+10% { opacity: 1; }
+90% { opacity: 1; }
+100% { transform: translateY(-20vh) translateX(20px); opacity: 0; }
+}
+@keyframes scan-light {
+0% { transform: translateX(-100%); }
+100% { transform: translateX(200%); }
+}
+@keyframes pulse-bar {
+0%, 100% { height: 20%; }
+50% { height: 80%; }
+}
+@keyframes pulse-bar-2 {
+0%, 100% { height: 50%; }
+50% { height: 90%; }
+}
+@keyframes pulse-bar-3 {
+0%, 100% { height: 30%; }
+50% { height: 70%; }
+}
+@keyframes typing {
+from { width: 0 }
+to { width: 100% }
+}
+@keyframes blink-caret {
+from, to { border-color: transparent }
+50% { border-color: rgba(16, 185, 129, 1); }
+}
+.typewriter-text {
+overflow: hidden;
+border-right: .15em solid rgba(16, 185, 129, 1);
+white-space: nowrap;
+margin: 0;
+animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+}
+.glass-panel-green {
+background: rgba(16, 185, 129, 0.03);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border: 1px solid rgba(16, 185, 129, 0.2);
+box-shadow: inset 0 0 20px rgba(16, 185, 129, 0.05), 0 10px 30px rgba(0,0,0,0.5);
+}
+.hero-spotlight {
+position: relative;
+overflow: hidden;
+}
+.hero-spotlight::before {
+content: "";
+position: absolute;
+inset: -1px;
+background: radial-gradient(200px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(16, 185, 129, 0.15), transparent 40%);
+opacity: 0;
+transition: opacity 0.3s ease;
+z-index: 1;
+pointer-events: none;
+border-radius: inherit;
+}
+.hero-spotlight:hover::before { opacity: 1; }
+.btn-scan {
+position: relative;
+overflow: hidden;
+}
+.btn-scan::after {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 50%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+animation: scan-light 3s linear infinite;
+pointer-events: none;
+}
+.btn-ripple {
+position: relative;
+overflow: hidden;
+}
+.btn-ripple:hover::after {
+content: '';
+position: absolute;
+top: 50%;
+left: 50%;
+width: 200%;
+height: 200%;
+background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 50%);
+transform: translate(-50%, -50%) scale(0);
+animation: ripple 1s ease-out forwards;
+pointer-events: none;
+}
+@keyframes ripple {
+to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+@keyframes scroll-probe {
+0%, 100% { transform: translateY(-100%); opacity: 0; }
+50% { opacity: 1; }
+100% { transform: translateY(200%); opacity: 0; }
+}
+.parallax-container {
+perspective: 1000px;
+transform-style: preserve-3d;
+}
+.parallax-panel {
+transition: transform 0.2s ease-out;
+will-change: transform;
+}
+</style>
+<style>
+/* DS Nav */
+.ds-nav {
+position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+background: rgba(3,3,3,0.85);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.ds-nav-inner {
+max-width: 1400px; margin: 0 auto; padding: 0 24px;
+display: flex; align-items: center; height: 56px; gap: 8px;
+overflow-x: auto;
+}
+.ds-nav-inner::-webkit-scrollbar { display: none; }
+.ds-nav a {
+font-size: 10px; font-weight: 500; text-transform: uppercase;
+letter-spacing: 0.12em; color: rgba(255,255,255,0.4);
+white-space: nowrap; padding: 6px 12px; border-radius: 6px;
+transition: color 0.2s, background 0.2s; text-decoration: none;
+}
+.ds-nav a:hover, .ds-nav a:focus {
+color: #fff; background: rgba(255,255,255,0.06);
+}
+.ds-section-label {
+font-size: 10px; font-weight: 600; text-transform: uppercase;
+letter-spacing: 0.15em; color: rgba(255,255,255,0.25);
+margin-bottom: 12px; padding-left: 2px;
+}
+.ds-section-title {
+font-size: 28px; font-weight: 500; letter-spacing: -0.02em;
+color: #fff; margin-bottom: 8px;
+}
+.ds-section-desc {
+font-size: 13px; color: rgba(255,255,255,0.4); font-weight: 300;
+line-height: 1.6; max-width: 560px; margin-bottom: 40px;
+}
+.ds-divider {
+border: none; border-top: 1px solid rgba(255,255,255,0.06);
+margin: 0;
+}
+/* Typography table */
+.ds-type-row {
+display: flex; align-items: baseline; justify-content: space-between;
+padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+gap: 24px; flex-wrap: wrap;
+}
+.ds-type-label {
+font-size: 10px; font-weight: 500; text-transform: uppercase;
+letter-spacing: 0.12em; color: rgba(255,255,255,0.3);
+min-width: 100px; flex-shrink: 0;
+}
+.ds-type-preview { flex: 1; min-width: 200px; }
+.ds-type-spec {
+font-size: 10px; font-family: 'Inter', monospace; font-weight: 400;
+color: rgba(255,255,255,0.25); white-space: nowrap; flex-shrink: 0;
+text-align: right;
+}
+/* Color swatches */
+.ds-swatch-grid {
+display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+gap: 12px;
+}
+.ds-swatch {
+border-radius: 12px; overflow: hidden;
+border: 1px solid rgba(255,255,255,0.06);
+}
+.ds-swatch-color {
+height: 80px; display: flex; align-items: flex-end;
+padding: 8px 12px;
+}
+.ds-swatch-info {
+padding: 10px 12px; background: #0a0a0a;
+}
+.ds-swatch-name {
+font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.7);
+}
+.ds-swatch-value {
+font-size: 10px; font-family: monospace; color: rgba(255,255,255,0.3);
+}
+/* Component showcase */
+.ds-comp-row {
+display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+padding: 24px 0;
+}
+.ds-comp-label {
+font-size: 10px; font-weight: 500; text-transform: uppercase;
+letter-spacing: 0.1em; color: rgba(255,255,255,0.3);
+width: 100%; margin-bottom: 4px;
+}
+/* Motion gallery */
+.ds-motion-grid {
+display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+gap: 16px;
+}
+.ds-motion-card {
+background: #0a0a0a; border: 1px solid rgba(255,255,255,0.06);
+border-radius: 12px; padding: 24px; display: flex;
+flex-direction: column; align-items: center; gap: 16px;
+min-height: 160px; justify-content: center;
+}
+.ds-motion-label {
+font-size: 10px; font-weight: 500; text-transform: uppercase;
+letter-spacing: 0.1em; color: rgba(255,255,255,0.3);
+text-align: center;
+}
+</style>
+</head>
+<body class="antialiased selection:bg-white/20 selection:text-white relative">
+
+<!-- ============================================ -->
+<!-- DS NAVIGATION                                 -->
+<!-- ============================================ -->
+<nav class="ds-nav">
+<div class="ds-nav-inner">
+<a href="#ds-hero" style="color:#10b981;font-weight:600;">DS v2</a>
+<a href="#ds-hero">Hero</a>
+<a href="#ds-typography">Typography</a>
+<a href="#ds-colors">Colors</a>
+<a href="#ds-components">Components</a>
+<a href="#ds-layout">Layout</a>
+<a href="#ds-motion">Motion</a>
+<a href="#ds-icons">Icons</a>
+</div>
+</nav>
+
+<!-- ============================================ -->
+<!-- 0) HERO — Exact Clone, Text Adapted           -->
+<!-- ============================================ -->
+<section class="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden" id="ds-hero">
+<!-- Volumetric Fog & Energy Singularity Background -->
+<div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.08)_0%,transparent_60%)] blur-[80px]"></div>
+<div class="absolute inset-0 opacity-40">
+<div class="absolute left-[20%] w-32 h-[150%] bg-gradient-to-t from-transparent via-[#10b981]/10 to-transparent blur-[40px] animate-[energy-wave_8s_ease-in-out_infinite]"></div>
+<div class="absolute left-[50%] w-48 h-[150%] bg-gradient-to-t from-transparent via-[#10b981]/5 to-transparent blur-[50px] animate-[energy-wave_12s_ease-in-out_infinite_2s]"></div>
+<div class="absolute right-[20%] w-24 h-[150%] bg-gradient-to-t from-transparent via-[#10b981]/10 to-transparent blur-[30px] animate-[energy-wave_10s_ease-in-out_infinite_4s]"></div>
+</div>
+<div class="absolute inset-0">
+<div class="absolute left-[25%] w-[2px] h-8 bg-gradient-to-t from-transparent to-[#10b981] rounded-full blur-[1px] animate-[particle-rise_5s_linear_infinite]"></div>
+<div class="absolute left-[45%] w-[2px] h-12 bg-gradient-to-t from-transparent to-[#10b981] rounded-full blur-[2px] animate-[particle-rise_7s_linear_infinite_1s]"></div>
+<div class="absolute left-[65%] w-[1px] h-6 bg-gradient-to-t from-transparent to-[#10b981] rounded-full blur-[1px] animate-[particle-rise_6s_linear_infinite_2s]"></div>
+<div class="absolute left-[85%] w-[2px] h-10 bg-gradient-to-t from-transparent to-[#10b981] rounded-full blur-[1px] animate-[particle-rise_8s_linear_infinite_3s]"></div>
+<div class="absolute left-[35%] w-[3px] h-16 bg-gradient-to-t from-transparent to-[#10b981] rounded-full blur-[3px] animate-[particle-rise_9s_linear_infinite_0.5s]"></div>
+</div>
+<div class="absolute top-1/2 right-[5%] md:right-[15%] -translate-y-1/2 w-[400px] h-[400px] md:w-[600px] md:h-[600px] rounded-full border border-[#10b981]/20 shadow-[0_0_120px_rgba(16,185,129,0.15),inset_0_0_80px_rgba(16,185,129,0.1)] flex items-center justify-center">
+<div class="absolute w-[70%] h-[70%] rounded-full border border-[#10b981]/30 shadow-[0_0_60px_rgba(16,185,129,0.2)] animate-[ping-slow_5s_cubic-bezier(0,0,0.2,1)_infinite]"></div>
+<div class="absolute w-[50%] h-[50%] rounded-full border border-[#10b981]/40 shadow-[0_0_40px_rgba(16,185,129,0.3)] animate-[ping-slow_5s_cubic-bezier(0,0,0.2,1)_infinite_2.5s]"></div>
+<div class="absolute w-[90%] h-[90%] rounded-full animate-[spin_15s_linear_infinite]">
+<div class="absolute top-0 left-1/2 w-1.5 h-1.5 bg-[#10b981] rounded-full shadow-[0_0_10px_#10b981] -translate-x-1/2 -translate-y-1/2"></div>
+</div>
+<div class="absolute w-[110%] h-[110%] rounded-full border border-[#10b981]/5 animate-[spin_25s_linear_infinite_reverse]">
+<div class="absolute bottom-0 left-1/2 w-1 h-1 bg-white/60 rounded-full shadow-[0_0_8px_white] -translate-x-1/2 translate-y-1/2"></div>
+<div class="absolute top-1/2 right-0 w-2 h-2 bg-[#10b981]/80 rounded-full shadow-[0_0_12px_#10b981] translate-x-1/2 -translate-y-1/2"></div>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 lg:gap-6 relative z-10 w-full items-center">
+<div class="lg:col-span-6 flex flex-col justify-center relative z-20 pointer-events-none">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#10b981]/20 bg-[#10b981]/5 backdrop-blur-md text-[#10b981] text-[10px] font-medium uppercase tracking-widest mb-8 w-max shadow-[0_0_15px_rgba(16,185,129,0.1)] pointer-events-auto">
+<div class="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse shadow-[0_0_5px_#10b981]"></div>
+              Design System: V.2 Active
+            </div>
+<h1 class="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight text-white mb-8 leading-[1.05] emerald-text-glow transition-all duration-500 pointer-events-auto">
+              Design
+              <br/>
+<span class="text-gradient bg-gradient-to-r from-white via-emerald-100 to-[#10b981] drop-shadow-[0_0_20px_rgba(16,185,129,0.3)]">
+                System v2.
+              </span>
+</h1>
+<p class="text-base md:text-lg text-white/60 mb-10 max-w-md font-light leading-relaxed pointer-events-auto">
+              The canonical pattern library for Velora's visual language.
+              Every color, component, animation, and layout rule
+              extracted from the living production interface.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 items-start pointer-events-auto">
+<button class="btn-scan px-8 py-4 rounded-full bg-[#10b981] text-black text-xs font-semibold hover:scale-105 transition-transform duration-300 shadow-[0_0_30px_rgba(16,185,129,0.3)] flex items-center gap-2 border border-[#10b981]">
+                Explore System
+                <iconify-icon class="text-sm" icon="solar:arrow-right-linear"></iconify-icon>
+</button>
+<button class="btn-ripple px-8 py-4 rounded-full border border-[#10b981]/30 bg-[#10b981]/5 backdrop-blur-md text-white text-xs font-medium hover:bg-[#10b981]/10 hover:border-[#10b981]/50 transition-all duration-300 flex items-center gap-2 shadow-[0_0_15px_rgba(16,185,129,0.05)]">
+<iconify-icon class="text-sm text-[#10b981]" icon="solar:play-circle-linear"></iconify-icon>
+                View Components
+              </button>
+</div>
+</div>
+<div class="lg:col-span-6 relative h-[500px] md:h-[600px] w-full hidden sm:block parallax-container z-10" id="hero-parallax-ds">
+<div class="parallax-panel absolute top-[10%] right-[15%] w-[240px] glass-panel-green hero-spotlight rounded-2xl flex flex-col p-5 shadow-2xl z-10 anim-float" data-depth="0.15">
+<div class="flex justify-between items-center mb-4 opacity-70">
+<div class="flex items-center gap-2">
+<iconify-icon class="text-[#10b981] text-lg" icon="solar:chart-square-linear"></iconify-icon>
+<span class="text-[9px] text-[#10b981] uppercase tracking-widest font-mono">SYS.PARAMS</span>
+</div>
+<div class="w-1 h-1 bg-[#10b981] rounded-full animate-pulse shadow-[0_0_4px_#10b981]"></div>
+</div>
+<div class="flex items-end gap-1.5 h-16 mt-2 border-b border-[#10b981]/20 pb-1">
+<div class="w-full bg-gradient-to-t from-[#10b981]/40 to-[#10b981]/80 rounded-t-sm animate-[pulse-bar_2s_ease-in-out_infinite]"></div>
+<div class="w-full bg-gradient-to-t from-[#10b981]/20 to-[#10b981]/60 rounded-t-sm animate-[pulse-bar-2_2.5s_ease-in-out_infinite]"></div>
+<div class="w-full bg-gradient-to-t from-[#10b981]/50 to-[#10b981] rounded-t-sm animate-[pulse-bar-3_1.8s_ease-in-out_infinite] shadow-[0_0_8px_rgba(16,185,129,0.4)]"></div>
+<div class="w-full bg-gradient-to-t from-[#10b981]/30 to-[#10b981]/70 rounded-t-sm animate-[pulse-bar_3s_ease-in-out_infinite]"></div>
+<div class="w-full bg-gradient-to-t from-[#10b981]/20 to-[#10b981]/50 rounded-t-sm animate-[pulse-bar-2_2.2s_ease-in-out_infinite]"></div>
+</div>
+</div>
+<div class="parallax-panel absolute top-[35%] left-[5%] w-[360px] glass-panel-green hero-spotlight border border-[#10b981]/30 rounded-[2rem] shadow-[0_30px_60px_rgba(0,0,0,0.6)] overflow-hidden z-30 anim-float-rev" data-depth="0.4">
+<div class="absolute inset-0 bg-gradient-to-br from-[#10b981]/5 to-transparent pointer-events-none"></div>
+<div class="relative z-10 p-8 flex flex-col h-full">
+<div class="flex items-center gap-2 mb-6 opacity-60">
+<div class="w-2 h-2 rounded-full bg-[#10b981]/50"></div>
+<div class="w-2 h-2 rounded-full bg-[#10b981]/30"></div>
+<div class="w-2 h-2 rounded-full bg-[#10b981]/10"></div>
+<span class="ml-auto text-[9px] text-[#10b981] font-mono tracking-widest uppercase">Input Stream</span>
+</div>
+<div>
+<p class="text-[10px] text-white/60 uppercase tracking-widest font-medium mb-3 flex items-center gap-2">
+<iconify-icon class="text-[#10b981]" icon="solar:pen-new-square-linear"></iconify-icon>
+                    Generating Reality
+                  </p>
+<div class="text-lg text-white font-medium tracking-tight leading-snug w-full h-14">
+<span class="typewriter-text inline-block">
+                      "A hyper-realistic cinematic portrait...
+                    </span>
+</div>
+<div class="w-full h-1 bg-[#10b981]/10 rounded-full mt-6 overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-gradient-to-r from-[#10b981]/50 to-[#10b981] w-[60%] shadow-[0_0_10px_#10b981]">
+<div class="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-r from-transparent to-white/80"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="parallax-panel absolute bottom-[10%] right-[5%] w-[180px] glass-panel-green hero-spotlight rounded-2xl z-20 flex items-center justify-center p-6 border-[#10b981]/20 shadow-[0_20px_40px_rgba(0,0,0,0.4)] anim-float" data-depth="0.25">
+<div class="text-center w-full">
+<div class="flex items-center justify-center gap-2 mb-2 opacity-80">
+<iconify-icon class="text-[#10b981] text-xl" icon="solar:cpu-linear"></iconify-icon>
+</div>
+<div class="text-4xl font-medium tracking-tight text-white mb-1 flex items-center justify-center">
+<span>99.8</span>
+<span class="text-sm text-[#10b981] ml-1">%</span>
+</div>
+<div class="text-[9px] text-white/50 uppercase tracking-widest font-medium font-mono">
+                  Neural Match
+                </div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20 opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+<span class="text-[9px] text-[#10b981] uppercase tracking-widest font-mono">Descend</span>
+<div class="w-px h-10 bg-gradient-to-b from-[#10b981]/30 to-transparent relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-4 bg-[#10b981] shadow-[0_0_8px_#10b981] animate-[scroll-probe_1.5s_ease-in-out_infinite]"></div>
+</div>
+</div>
+<script>
+(function() {
+    const heroSection = document.getElementById('ds-hero');
+    const panels = heroSection ? heroSection.querySelectorAll('.parallax-panel') : [];
+    if(heroSection && panels.length > 0) {
+        heroSection.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 2;
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+            panels.forEach(panel => {
+                const depth = parseFloat(panel.getAttribute('data-depth')) || 0.2;
+                const moveX = x * 40 * depth;
+                const moveY = y * 40 * depth;
+                const rotateX = -y * 8 * depth;
+                const rotateY = x * 8 * depth;
+                panel.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+        });
+        heroSection.addEventListener('mouseleave', () => {
+            panels.forEach(panel => {
+                panel.style.transform = `translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)`;
+            });
+        });
+    }
+    const spotlights = heroSection ? heroSection.querySelectorAll('.hero-spotlight') : [];
+    spotlights.forEach(spotlight => {
+        spotlight.addEventListener('mousemove', (e) => {
+            const rect = spotlight.getBoundingClientRect();
+            spotlight.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            spotlight.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+    });
+})();
+</script>
+</section>
+
+<!-- ============================================ -->
+<!-- 1) TYPOGRAPHY                                  -->
+<!-- ============================================ -->
+<section class="py-32 bg-[#050505] border-t border-white/5" id="ds-typography">
+<div class="max-w-[1400px] mx-auto px-6 md:px-10">
+<div class="ds-section-label">Section 01</div>
+<div class="ds-section-title">Typography</div>
+<div class="ds-section-desc">
+  All typographic styles extracted from the reference design. Each row shows the live preview using original CSS classes, alongside the computed spec.
+</div>
+
+<!-- H1 -->
+<div class="ds-type-row">
+<div class="ds-type-label">Heading 1</div>
+<div class="ds-type-preview">
+<h1 class="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight text-white leading-[1.05]">Creative Omniscience</h1>
+</div>
+<div class="ds-type-spec">clamp(48px–96px) / 1.05</div>
+</div>
+
+<!-- H1 Gradient -->
+<div class="ds-type-row">
+<div class="ds-type-label">Heading 1 — Gradient</div>
+<div class="ds-type-preview">
+<h1 class="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[1.05]"><span class="text-gradient bg-gradient-to-r from-white via-emerald-100 to-[#10b981] drop-shadow-[0_0_20px_rgba(16,185,129,0.3)]">Omniscience.</span></h1>
+</div>
+<div class="ds-type-spec">gradient text-fill</div>
+</div>
+
+<!-- H2 -->
+<div class="ds-type-row">
+<div class="ds-type-label">Heading 2</div>
+<div class="ds-type-preview">
+<h2 class="text-3xl md:text-5xl font-medium tracking-tight text-white leading-[0.95]">Collective Neural Sync.</h2>
+</div>
+<div class="ds-type-spec">30px–48px / 0.95</div>
+</div>
+
+<!-- H2 Gradient -->
+<div class="ds-type-row">
+<div class="ds-type-label">Heading 2 — Gradient</div>
+<div class="ds-type-preview">
+<h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[0.95]"><span class="bg-gradient-to-b from-white to-[#888888] bg-clip-text text-transparent">Imaginative Supremacy.</span></h2>
+</div>
+<div class="ds-type-spec">vertical gradient</div>
+</div>
+
+<!-- H3 -->
+<div class="ds-type-row">
+<div class="ds-type-label">Heading 3</div>
+<div class="ds-type-preview">
+<h3 class="text-2xl font-medium tracking-tight text-white">Visual Synthesis</h3>
+</div>
+<div class="ds-type-spec">24px / tight</div>
+</div>
+
+<!-- H3 small -->
+<div class="ds-type-row">
+<div class="ds-type-label">Heading 3 — Small</div>
+<div class="ds-type-preview">
+<h3 class="text-xl font-medium text-white tracking-tight">Ingestion</h3>
+</div>
+<div class="ds-type-spec">20px / tight</div>
+</div>
+
+<!-- H4 -->
+<div class="ds-type-row">
+<div class="ds-type-label">Heading 4</div>
+<div class="ds-type-preview">
+<h4 class="text-[10px] uppercase tracking-widest text-white/30 font-medium">Intelligence</h4>
+</div>
+<div class="ds-type-spec">10px / widest</div>
+</div>
+
+<!-- Bold L -->
+<div class="ds-type-row">
+<div class="ds-type-label">Bold L</div>
+<div class="ds-type-preview">
+<span class="text-lg font-medium tracking-tight text-white">Motion Directing</span>
+</div>
+<div class="ds-type-spec">18px / tight</div>
+</div>
+
+<!-- Bold M -->
+<div class="ds-type-row">
+<div class="ds-type-label">Bold M</div>
+<div class="ds-type-preview">
+<span class="text-sm font-medium text-white tracking-tight">Elara Vance</span>
+</div>
+<div class="ds-type-spec">14px / tight</div>
+</div>
+
+<!-- Bold S -->
+<div class="ds-type-row">
+<div class="ds-type-label">Bold S</div>
+<div class="ds-type-preview">
+<span class="text-xs font-medium text-white">Initialize Core</span>
+</div>
+<div class="ds-type-spec">12px / normal</div>
+</div>
+
+<!-- Paragraph -->
+<div class="ds-type-row">
+<div class="ds-type-label">Paragraph</div>
+<div class="ds-type-preview">
+<p class="text-base md:text-lg text-white/60 font-light leading-relaxed max-w-md">The world's first autonomous creative matrix. Synthesize campaigns and conjure brand realities.</p>
+</div>
+<div class="ds-type-spec">16–18px / relaxed</div>
+</div>
+
+<!-- Regular M -->
+<div class="ds-type-row">
+<div class="ds-type-label">Regular M</div>
+<div class="ds-type-preview">
+<p class="text-sm text-[#888888] leading-relaxed">Generate editorial narratives and microcopy that match visual tone instantly.</p>
+</div>
+<div class="ds-type-spec">14px / relaxed</div>
+</div>
+
+<!-- Regular S -->
+<div class="ds-type-row">
+<div class="ds-type-label">Regular S</div>
+<div class="ds-type-preview">
+<p class="text-xs text-white/50 font-light leading-relaxed">Upload raw ideas, text briefs, or moodboards.</p>
+</div>
+<div class="ds-type-spec">12px / relaxed</div>
+</div>
+
+<!-- Mono / System -->
+<div class="ds-type-row">
+<div class="ds-type-label">Mono / System</div>
+<div class="ds-type-preview">
+<span class="text-[9px] text-[#10b981] uppercase tracking-widest font-mono">SYS.PARAMS</span>
+</div>
+<div class="ds-type-spec">9px / mono widest</div>
+</div>
+
+<!-- Label / Tag -->
+<div class="ds-type-row">
+<div class="ds-type-label">Label / Tag</div>
+<div class="ds-type-preview">
+<span class="text-[10px] uppercase tracking-[0.1em] text-[#888888] font-medium">Module 01</span>
+</div>
+<div class="ds-type-spec">10px / 0.1em</div>
+</div>
+
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- 2) COLORS & SURFACES                          -->
+<!-- ============================================ -->
+<section class="py-32 bg-[#030303] border-t border-white/5" id="ds-colors">
+<div class="max-w-[1400px] mx-auto px-6 md:px-10">
+<div class="ds-section-label">Section 02</div>
+<div class="ds-section-title">Colors & Surfaces</div>
+<div class="ds-section-desc">
+  Background tones, accent colors, border treatments, glass surfaces, and gradient swatches used throughout the design.
+</div>
+
+<!-- Backgrounds -->
+<h3 class="text-lg font-medium text-white tracking-tight mb-6">Backgrounds</h3>
+<div class="ds-swatch-grid mb-12">
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#030303;"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Page Base</div><div class="ds-swatch-value">#030303</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#050505;"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Section Alt</div><div class="ds-swatch-value">#050505</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#0a0a0a;"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Card / Panel</div><div class="ds-swatch-value">#0A0A0A</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#111111;"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Card Elevated</div><div class="ds-swatch-value">#111111</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#020603;"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Card Green Tint</div><div class="ds-swatch-value">#020603</div></div></div>
+</div>
+
+<!-- Accents & Text -->
+<h3 class="text-lg font-medium text-white tracking-tight mb-6">Accent & Text Colors</h3>
+<div class="ds-swatch-grid mb-12">
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#10b981;"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Emerald Primary</div><div class="ds-swatch-value">#10B981</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#00FF66;"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Green Accent</div><div class="ds-swatch-value">#00FF66</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#ffffff;"></div><div class="ds-swatch-info"><div class="ds-swatch-name">White</div><div class="ds-swatch-value">#FFFFFF</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#e2e8f0;"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Body Text</div><div class="ds-swatch-value">#E2E8F0</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#888888;"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Muted</div><div class="ds-swatch-value">#888888</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#222222;"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Border Default</div><div class="ds-swatch-value">#222222</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#444444;"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Border Hover</div><div class="ds-swatch-value">#444444</div></div></div>
+</div>
+
+<!-- Glass panels -->
+<h3 class="text-lg font-medium text-white tracking-tight mb-6">Glass & Blur Surfaces</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+<div class="glass-panel rounded-2xl p-6 h-32 flex flex-col justify-end">
+<span class="text-xs font-medium text-white">.glass-panel</span>
+<span class="text-[10px] text-white/40">blur(24px) · rgba(10,10,10,0.4)</span>
+</div>
+<div class="glass-panel-green rounded-2xl p-6 h-32 flex flex-col justify-end">
+<span class="text-xs font-medium text-white">.glass-panel-green</span>
+<span class="text-[10px] text-white/40">blur(12px) · emerald tint</span>
+</div>
+<div class="rounded-2xl p-6 h-32 flex flex-col justify-end" style="background:rgba(3,3,3,0.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.05);">
+<span class="text-xs font-medium text-white">Nav Backdrop</span>
+<span class="text-[10px] text-white/40">blur(16px) · bg-[#030303]/60</span>
+</div>
+</div>
+
+<!-- Gradients -->
+<h3 class="text-lg font-medium text-white tracking-tight mb-6">Gradients</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="rounded-2xl h-24 flex items-end p-4" style="background:linear-gradient(to right, white, #ecfdf5, #10b981);">
+<span class="text-xs font-medium text-black">Hero Text Gradient</span>
+</div>
+<div class="rounded-2xl h-24 flex items-end p-4" style="background:linear-gradient(to bottom, white, #888888);">
+<span class="text-xs font-medium text-black">Vertical Fade Gradient</span>
+</div>
+<div class="rounded-2xl h-24 flex items-end p-4 border border-white/5" style="background:linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+<span class="text-xs font-medium text-white">Image Overlay</span>
+</div>
+<div class="rounded-2xl h-24 flex items-end p-4 border border-white/5" style="background:radial-gradient(circle at center, rgba(16,185,129,0.08) 0%, transparent 60%);">
+<span class="text-xs font-medium text-white">Emerald Radial Glow</span>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- 3) UI COMPONENTS                              -->
+<!-- ============================================ -->
+<section class="py-32 bg-[#050505] border-t border-white/5" id="ds-components">
+<div class="max-w-[1400px] mx-auto px-6 md:px-10">
+<div class="ds-section-label">Section 03</div>
+<div class="ds-section-title">UI Components</div>
+<div class="ds-section-desc">Buttons, badges, cards, and pricing containers extracted from original markup. Hover to see interaction states.</div>
+
+<!-- Buttons -->
+<h3 class="text-lg font-medium text-white tracking-tight mb-6">Buttons</h3>
+<div class="ds-comp-row">
+<div class="ds-comp-label">Primary CTA (Emerald Scan)</div>
+<button class="btn-scan px-8 py-4 rounded-full bg-[#10b981] text-black text-xs font-semibold hover:scale-105 transition-transform duration-300 shadow-[0_0_30px_rgba(16,185,129,0.3)] flex items-center gap-2 border border-[#10b981]">
+  Commence Creation <iconify-icon class="text-sm" icon="solar:arrow-right-linear"></iconify-icon>
+</button>
+</div>
+<div class="ds-comp-row">
+<div class="ds-comp-label">Secondary CTA (Ripple Ghost)</div>
+<button class="btn-ripple px-8 py-4 rounded-full border border-[#10b981]/30 bg-[#10b981]/5 backdrop-blur-md text-white text-xs font-medium hover:bg-[#10b981]/10 hover:border-[#10b981]/50 transition-all duration-300 flex items-center gap-2 shadow-[0_0_15px_rgba(16,185,129,0.05)]">
+  <iconify-icon class="text-sm text-[#10b981]" icon="solar:play-circle-linear"></iconify-icon>
+  View Transmissions
+</button>
+</div>
+<div class="ds-comp-row">
+<div class="ds-comp-label">Nav CTA (White Pill)</div>
+<a class="px-5 py-2.5 rounded-full bg-white text-black text-xs font-medium hover:bg-white/90 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.15)]" href="#">Initialize</a>
+</div>
+<div class="ds-comp-row">
+<div class="ds-comp-label">Pricing Button (White Fill)</div>
+<button class="px-6 py-3 rounded-full bg-white text-black text-xs font-medium hover:bg-white/90 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.1)]">Deploy Nexus</button>
+</div>
+<div class="ds-comp-row">
+<div class="ds-comp-label">Pricing Button (Ghost)</div>
+<button class="px-6 py-3 rounded-full bg-white/10 text-white text-xs font-medium hover:bg-white/20 transition-colors">Initialize Core</button>
+</div>
+<div class="ds-comp-row">
+<div class="ds-comp-label">Footer Status Button</div>
+<button class="w-max px-6 py-3 rounded-full border border-white/20 bg-transparent text-white text-xs font-medium hover:bg-white/10 transition-colors flex items-center gap-2">
+  <div class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
+  System Status: Operational
+</button>
+</div>
+
+<hr class="ds-divider my-12"/>
+
+<!-- Badges -->
+<h3 class="text-lg font-medium text-white tracking-tight mb-6">Badges & Tags</h3>
+<div class="ds-comp-row">
+<div class="ds-comp-label">System Status Badge</div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#10b981]/20 bg-[#10b981]/5 backdrop-blur-md text-[#10b981] text-[10px] font-medium uppercase tracking-widest shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+<div class="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse shadow-[0_0_5px_#10b981]"></div>
+System Active: V.4 Omni
+</div>
+</div>
+<div class="ds-comp-row">
+<div class="ds-comp-label">Recommended Tag</div>
+<div class="inline-flex items-center gap-2 px-2 py-1 rounded-md bg-white/20 text-white text-[9px] font-medium uppercase tracking-widest">Recommended</div>
+</div>
+<div class="ds-comp-row">
+<div class="ds-comp-label">Active Indicator</div>
+<span class="font-mono text-xs text-[#00FF66]">● ACTIVE</span>
+</div>
+
+<hr class="ds-divider my-12"/>
+
+<!-- Cards -->
+<h3 class="text-lg font-medium text-white tracking-tight mb-6">Cards</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+<!-- Module Card -->
+<div class="bg-[#0A0A0A] border border-[#222222] rounded-[4px] p-6 hover:border-[#444444] transition-colors duration-300 flex flex-col justify-between group">
+<div class="flex justify-between items-start mb-6">
+<span class="text-[10px] uppercase tracking-[0.1em] text-[#888888] block">Module 02</span>
+<span class="font-mono text-xs text-[#888888]">SYS.MD</span>
+</div>
+<div class="flex gap-4 items-start">
+<div class="w-12 h-12 border border-[#222222] bg-[#111111] rounded-[2px] shrink-0 flex items-center justify-center text-[#888888] group-hover:text-white transition-colors">
+<iconify-icon icon="solar:videocamera-linear" style="font-size:20px;"></iconify-icon>
+</div>
+<div>
+<h3 class="text-lg font-medium tracking-tight mb-1 text-white">Motion Directing</h3>
+<p class="text-[#888888] text-sm leading-relaxed">Animate static vectors into fluid cinematic sequences.</p>
+</div>
+</div>
+</div>
+
+<!-- Spotlight Card -->
+<div class="spotlight-wrapper rounded-2xl p-8 border border-white/5 flex flex-col h-72" style="background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.015)),#101010;">
+<div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+<div class="relative z-10 flex items-center gap-3 mb-auto">
+<div class="w-9 h-9 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-[10px] text-white">E</div>
+<div>
+<span class="text-xs text-white/70 block">Elena altered parameters</span>
+<span class="text-[10px] text-white/30 tracking-[0.18em] uppercase">Live collaboration</span>
+</div>
+</div>
+</div>
+
+<!-- Testimonial Card -->
+<div class="bg-[#111] border border-white/5 rounded-3xl p-6 flex flex-col justify-between group hover:bg-[#151515] transition-colors">
+<p class="text-sm font-light text-white/70 leading-relaxed mb-6">"The spatial math it applies to typography and layout is flawless."</p>
+<div class="mt-auto">
+<div class="w-8 h-px bg-white/20 mb-4 transition-all duration-500 group-hover:w-16 group-hover:bg-white/40"></div>
+<p class="text-xs font-medium text-white tracking-tight">Julian Thorne</p>
+<p class="text-[9px] uppercase tracking-widest text-white/40">Lead Designer</p>
+</div>
+</div>
+
+</div>
+
+<hr class="ds-divider my-12"/>
+
+<!-- Pricing -->
+<h3 class="text-lg font-medium text-white tracking-tight mb-6">Pricing Accordion (hover to expand)</h3>
+<div class="max-w-4xl">
+<div class="pricing-container bg-[#0a0a0a] border border-white/10 rounded-3xl overflow-hidden cursor-pointer group transition-colors hover:border-white/20">
+<div class="p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10 bg-[#0a0a0a]">
+<div>
+<h3 class="text-2xl font-medium text-white tracking-tight mb-1">Core Intelligence</h3>
+<p class="text-xs text-white/40 font-light">For independent creators and micro-studios.</p>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<span class="text-3xl font-light text-white tracking-tight">$49</span>
+<span class="text-[10px] text-white/40 uppercase tracking-widest block">/month</span>
+</div>
+<iconify-icon class="text-white/20 group-hover:text-white transition-colors text-xl transform group-hover:-rotate-90 duration-300" icon="solar:alt-arrow-down-linear"></iconify-icon>
+</div>
+</div>
+<div class="pricing-row grid bg-[#111]">
+<div class="pricing-content min-h-0">
+<div class="p-8 md:p-10 pt-0 border-t border-white/5 mt-4">
+<div class="grid md:grid-cols-2 gap-8 mt-6">
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-sm text-white/70 font-light">
+<iconify-icon class="text-white/30 text-lg" icon="solar:check-circle-linear"></iconify-icon>
+500 Synthesis Credits/mo
+</li>
+<li class="flex items-center gap-3 text-sm text-white/70 font-light">
+<iconify-icon class="text-white/30 text-lg" icon="solar:check-circle-linear"></iconify-icon>
+Base Motion Directing
+</li>
+</ul>
+<div class="flex items-end justify-start md:justify-end">
+<button class="px-6 py-3 rounded-full bg-white/10 text-white text-xs font-medium hover:bg-white/20 transition-colors">Initialize Core</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- 4) LAYOUT & SPACING                           -->
+<!-- ============================================ -->
+<section class="py-32 bg-[#030303] border-t border-white/5" id="ds-layout">
+<div class="max-w-[1400px] mx-auto px-6 md:px-10">
+<div class="ds-section-label">Section 04</div>
+<div class="ds-section-title">Layout & Spacing</div>
+<div class="ds-section-desc">Container widths, grid systems, and section padding patterns from the reference design.</div>
+
+<!-- Container -->
+<h3 class="text-lg font-medium text-white tracking-tight mb-6">Containers</h3>
+<div class="space-y-4 mb-12">
+<div class="border border-dashed border-white/10 rounded-lg p-4">
+<div class="max-w-7xl mx-auto bg-white/[0.03] border border-white/5 rounded-lg p-4 text-center">
+<span class="text-[10px] text-white/30 uppercase tracking-widest font-mono">max-w-7xl (1280px) · px-6</span>
+</div>
+</div>
+<div class="border border-dashed border-white/10 rounded-lg p-4">
+<div class="max-w-[1400px] mx-auto bg-white/[0.03] border border-white/5 rounded-lg p-4 text-center">
+<span class="text-[10px] text-white/30 uppercase tracking-widest font-mono">max-w-[1400px] · px-6 md:px-10</span>
+</div>
+</div>
+</div>
+
+<!-- Hero Grid -->
+<h3 class="text-lg font-medium text-white tracking-tight mb-6">Pattern: Hero Split (12-col)</h3>
+<div class="border border-dashed border-white/10 rounded-lg p-4 mb-12">
+<div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-6">
+<div class="lg:col-span-6 bg-[#10b981]/5 border border-[#10b981]/20 rounded-lg p-6 min-h-[200px] flex items-center justify-center">
+<span class="text-[10px] text-[#10b981] uppercase tracking-widest font-mono">col-span-6 · Text Content</span>
+</div>
+<div class="lg:col-span-6 bg-white/[0.03] border border-white/5 rounded-lg p-6 min-h-[200px] flex items-center justify-center">
+<span class="text-[10px] text-white/30 uppercase tracking-widest font-mono">col-span-6 · Parallax Panels</span>
+</div>
+</div>
+</div>
+
+<!-- Cards Grid -->
+<h3 class="text-lg font-medium text-white tracking-tight mb-6">Pattern: Capabilities Grid (4-col)</h3>
+<div class="border border-dashed border-white/10 rounded-lg p-4 mb-12">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="md:col-span-2 md:row-span-2 bg-white/[0.03] border border-white/5 rounded-lg p-6 min-h-[200px] flex items-center justify-center">
+<span class="text-[10px] text-white/30 uppercase tracking-widest font-mono">col-span-2 · row-span-2</span>
+</div>
+<div class="md:col-span-2 bg-white/[0.03] border border-white/5 rounded-lg p-6 min-h-[80px] flex items-center justify-center">
+<span class="text-[10px] text-white/30 uppercase tracking-widest font-mono">col-span-2</span>
+</div>
+<div class="md:col-span-2 bg-white/[0.03] border border-white/5 rounded-lg p-6 min-h-[80px] flex items-center justify-center">
+<span class="text-[10px] text-white/30 uppercase tracking-widest font-mono">col-span-2</span>
+</div>
+<div class="md:col-span-4 bg-white/[0.03] border border-white/5 rounded-lg p-6 min-h-[80px] flex items-center justify-center">
+<span class="text-[10px] text-white/30 uppercase tracking-widest font-mono">col-span-4 (full row)</span>
+</div>
+</div>
+</div>
+
+<!-- Section padding -->
+<h3 class="text-lg font-medium text-white tracking-tight mb-6">Section Padding Scale</h3>
+<div class="space-y-3">
+<div class="flex items-center gap-4">
+<span class="text-[10px] text-white/30 uppercase tracking-widest font-mono w-28">py-12</span>
+<div class="flex-1 h-4 bg-white/[0.03] border border-white/5 rounded"></div>
+<span class="text-[10px] text-white/25 font-mono">48px</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[10px] text-white/30 uppercase tracking-widest font-mono w-28">py-24</span>
+<div class="flex-1 h-8 bg-white/[0.03] border border-white/5 rounded"></div>
+<span class="text-[10px] text-white/25 font-mono">96px</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[10px] text-white/30 uppercase tracking-widest font-mono w-28">py-32</span>
+<div class="flex-1 h-12 bg-white/[0.03] border border-white/5 rounded"></div>
+<span class="text-[10px] text-white/25 font-mono">128px</span>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- 5) MOTION & INTERACTION                       -->
+<!-- ============================================ -->
+<section class="py-32 bg-[#050505] border-t border-white/5" id="ds-motion">
+<div class="max-w-[1400px] mx-auto px-6 md:px-10">
+<div class="ds-section-label">Section 05</div>
+<div class="ds-section-title">Motion & Interaction</div>
+<div class="ds-section-desc">All animation classes, keyframes, and interaction behaviors present in the reference design.</div>
+
+<div class="ds-motion-grid">
+
+<!-- Float -->
+<div class="ds-motion-card">
+<div class="w-12 h-12 rounded-xl bg-[#10b981]/10 border border-[#10b981]/20 anim-float"></div>
+<div class="ds-motion-label">.anim-float<br/>8s ease-in-out infinite</div>
+</div>
+
+<!-- Float Reverse -->
+<div class="ds-motion-card">
+<div class="w-12 h-12 rounded-xl bg-[#10b981]/10 border border-[#10b981]/20 anim-float-rev"></div>
+<div class="ds-motion-label">.anim-float-rev<br/>10s ease-in-out infinite</div>
+</div>
+
+<!-- Marquee -->
+<div class="ds-motion-card overflow-hidden md:col-span-2" style="grid-column:span 2;">
+<div class="flex items-center gap-6 whitespace-nowrap anim-marquee">
+<span class="text-sm font-medium text-white/30 uppercase tracking-[0.2em]">Marquee Demo</span>
+<iconify-icon class="text-white/20" icon="solar:star-fall-linear"></iconify-icon>
+<span class="text-xl font-light text-white tracking-tight">Studio Alpha</span>
+<iconify-icon class="text-white/20" icon="solar:star-fall-linear"></iconify-icon>
+<span class="text-xl font-light text-white tracking-tight">Nexus Collectif</span>
+<iconify-icon class="text-white/20" icon="solar:star-fall-linear"></iconify-icon>
+<span class="text-sm font-medium text-white/30 uppercase tracking-[0.2em]">Marquee Demo</span>
+<iconify-icon class="text-white/20" icon="solar:star-fall-linear"></iconify-icon>
+<span class="text-xl font-light text-white tracking-tight">Studio Alpha</span>
+<iconify-icon class="text-white/20" icon="solar:star-fall-linear"></iconify-icon>
+<span class="text-xl font-light text-white tracking-tight">Nexus Collectif</span>
+</div>
+<div class="ds-motion-label">.anim-marquee · 30s linear infinite</div>
+</div>
+
+<!-- Pulse -->
+<div class="ds-motion-card">
+<div class="w-3 h-3 rounded-full bg-[#10b981] animate-pulse shadow-[0_0_10px_#10b981]"></div>
+<div class="ds-motion-label">animate-pulse<br/>CSS default</div>
+</div>
+
+<!-- Ping / Ring -->
+<div class="ds-motion-card">
+<div class="relative w-16 h-16 flex items-center justify-center">
+<div class="absolute w-full h-full rounded-full border border-[#10b981]/30 anim-ring"></div>
+<div class="absolute w-full h-full rounded-full border border-[#10b981]/30 anim-ring-delayed"></div>
+<div class="w-3 h-3 rounded-full bg-[#10b981] shadow-[0_0_10px_#10b981]"></div>
+</div>
+<div class="ds-motion-label">.anim-ring<br/>ping-slow 4s infinite</div>
+</div>
+
+<!-- Scan Light -->
+<div class="ds-motion-card">
+<div class="btn-scan w-32 h-10 rounded-full bg-[#10b981] flex items-center justify-center">
+<span class="text-[10px] text-black font-semibold">Scan Light</span>
+</div>
+<div class="ds-motion-label">.btn-scan::after<br/>scan-light 3s linear</div>
+</div>
+
+<!-- Scroll Probe -->
+<div class="ds-motion-card">
+<div class="w-px h-16 bg-gradient-to-b from-[#10b981]/30 to-transparent relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-4 bg-[#10b981] shadow-[0_0_8px_#10b981] animate-[scroll-probe_1.5s_ease-in-out_infinite]"></div>
+</div>
+<div class="ds-motion-label">scroll-probe<br/>1.5s ease-in-out</div>
+</div>
+
+<!-- Hover Lift -->
+<div class="ds-motion-card">
+<div class="bg-[#0a0a0a] border border-white/10 rounded-2xl p-4 transition-all duration-[450ms] hover:-translate-y-1.5 hover:border-white/20 cursor-pointer">
+<span class="text-[10px] text-white/50">Hover me</span>
+</div>
+<div class="ds-motion-label">translateY(-6px)<br/>0.45s cubic-bezier</div>
+</div>
+
+<!-- Typewriter -->
+<div class="ds-motion-card" style="grid-column:span 2;">
+<div class="text-lg text-white font-medium tracking-tight">
+<span class="typewriter-text inline-block">"A hyper-realistic cinematic portrait..."</span>
+</div>
+<div class="ds-motion-label">.typewriter-text · typing 3.5s + blink-caret 0.75s</div>
+</div>
+
+<!-- Spotlight -->
+<div class="ds-motion-card">
+<div class="spotlight-wrapper rounded-2xl p-6 border border-white/5 cursor-pointer w-full h-full flex items-center justify-center" style="background:#101010;">
+<span class="text-[10px] text-white/40 relative z-10">Hover for spotlight</span>
+</div>
+<div class="ds-motion-label">.spotlight-wrapper<br/>radial-gradient follows mouse</div>
+</div>
+
+<!-- Emerald Glow -->
+<div class="ds-motion-card">
+<h2 class="text-2xl font-medium tracking-tight text-white emerald-text-glow cursor-pointer">Hover Glow</h2>
+<div class="ds-motion-label">.emerald-text-glow<br/>text-shadow on hover</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- 6) ICONS                                      -->
+<!-- ============================================ -->
+<section class="py-32 bg-[#030303] border-t border-white/5" id="ds-icons">
+<div class="max-w-[1400px] mx-auto px-6 md:px-10">
+<div class="ds-section-label">Section 06</div>
+<div class="ds-section-title">Icons</div>
+<div class="ds-section-desc">
+  The design uses Iconify with Solar (Linear) and Lucide icon families. Below are all icons present in the reference, shown at their original sizes.
+</div>
+
+<div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4">
+
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<iconify-icon class="text-2xl text-white/50" icon="solar:arrow-right-linear"></iconify-icon>
+<span class="text-[9px] text-white/30 text-center">arrow-right</span>
+</div>
+
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<iconify-icon class="text-2xl text-white/50" icon="solar:play-circle-linear"></iconify-icon>
+<span class="text-[9px] text-white/30 text-center">play-circle</span>
+</div>
+
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<iconify-icon class="text-2xl text-white/50" icon="solar:chart-square-linear"></iconify-icon>
+<span class="text-[9px] text-white/30 text-center">chart-square</span>
+</div>
+
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<iconify-icon class="text-2xl text-white/50" icon="solar:pen-new-square-linear"></iconify-icon>
+<span class="text-[9px] text-white/30 text-center">pen-new-square</span>
+</div>
+
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<iconify-icon class="text-2xl text-white/50" icon="solar:cpu-linear"></iconify-icon>
+<span class="text-[9px] text-white/30 text-center">cpu</span>
+</div>
+
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<iconify-icon class="text-2xl text-white/50" icon="solar:star-fall-linear"></iconify-icon>
+<span class="text-[9px] text-white/30 text-center">star-fall</span>
+</div>
+
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<iconify-icon class="text-2xl text-white/50" icon="solar:check-circle-linear"></iconify-icon>
+<span class="text-[9px] text-white/30 text-center">check-circle</span>
+</div>
+
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<iconify-icon class="text-2xl text-white/50" icon="solar:check-circle-bold"></iconify-icon>
+<span class="text-[9px] text-white/30 text-center">check-circle-bold</span>
+</div>
+
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<iconify-icon class="text-2xl text-white/50" icon="solar:alt-arrow-down-linear"></iconify-icon>
+<span class="text-[9px] text-white/30 text-center">alt-arrow-down</span>
+</div>
+
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<iconify-icon class="text-2xl text-white/50" icon="solar:network-linear"></iconify-icon>
+<span class="text-[9px] text-white/30 text-center">network</span>
+</div>
+
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<iconify-icon class="text-2xl text-white/50" icon="solar:document-text-linear"></iconify-icon>
+<span class="text-[9px] text-white/30 text-center">document-text</span>
+</div>
+
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<iconify-icon class="text-2xl text-white/50" icon="lucide:quote"></iconify-icon>
+<span class="text-[9px] text-white/30 text-center">lucide:quote</span>
+</div>
+
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<iconify-icon class="text-2xl text-white/50" icon="lucide:activity"></iconify-icon>
+<span class="text-[9px] text-white/30 text-center">lucide:activity</span>
+</div>
+
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<iconify-icon class="text-2xl text-white/50" icon="lucide:twitter"></iconify-icon>
+<span class="text-[9px] text-white/30 text-center">lucide:twitter</span>
+</div>
+
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<iconify-icon class="text-2xl text-white/50" icon="lucide:github"></iconify-icon>
+<span class="text-[9px] text-white/30 text-center">lucide:github</span>
+</div>
+
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<iconify-icon class="text-2xl text-white/50" icon="lucide:dribbble"></iconify-icon>
+<span class="text-[9px] text-white/30 text-center">lucide:dribbble</span>
+</div>
+
+</div>
+
+<!-- SVG Icons -->
+<h3 class="text-lg font-medium text-white tracking-tight mt-12 mb-6">Inline SVG Icons (Lucide)</h3>
+<div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4">
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24" class="text-white/50"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg>
+<span class="text-[9px] text-white/30 text-center">image</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24" class="text-white/50"><path d="m22 8-6 4 6 4V8Z"></path><rect height="12" rx="2" ry="2" width="14" x="2" y="6"></rect></svg>
+<span class="text-[9px] text-white/30 text-center">video</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24" class="text-white/50"><path d="m12 19 7-7 3 3-7 7-3-3z"></path><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="m2 2 7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+<span class="text-[9px] text-white/30 text-center">pen-tool</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24" class="text-[#00FF66]/80"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" x2="15" y1="20" y2="20"></line><line x1="12" x2="12" y1="4" y2="20"></line></svg>
+<span class="text-[9px] text-white/30 text-center">type (green)</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24" class="text-[#4488ff]/80"><circle cx="13.5" cy="6.5" fill="currentColor" r=".5"></circle><circle cx="17.5" cy="10.5" fill="currentColor" r=".5"></circle><circle cx="8.5" cy="7.5" fill="currentColor" r=".5"></circle><circle cx="6.5" cy="12.5" fill="currentColor" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.836-.437-1.124-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
+<span class="text-[9px] text-white/30 text-center">palette (blue)</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24" class="text-[#ffaa00]/80"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect></svg>
+<span class="text-[9px] text-white/30 text-center">layout-grid (amber)</span>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-[#030303] py-16 border-t border-white/10">
+<div class="max-w-7xl mx-auto px-6 text-center">
+<p class="text-[10px] text-white/30 font-medium uppercase tracking-widest">
+  Velora Design System v2 — Extracted from reference production build
+</p>
+</div>
+</footer>
+
+<!-- Spotlight mouse tracking -->
+<script>
+document.querySelectorAll('.spotlight-wrapper').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+    el.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+  });
+});
+</script>
+
+</body></html>

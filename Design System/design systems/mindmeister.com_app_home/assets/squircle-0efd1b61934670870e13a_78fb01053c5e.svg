@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1092 1094" width="100%" height="100%">
+  <defs>
+    <linearGradient id="squirclewelcome-a" x1=".183%" x2="50%" y1="67.009%" y2="14.407%">
+      <stop offset="0%" stop-color="#F2F2F2"/>
+      <stop offset="100%" stop-color="#FFF"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#squirclewelcome-a)" fill-rule="evenodd" d="M682.426987,36.0532754 C1078.22096,142.479687 1148.59206,333.957458 1055.15245,683.907762 C961.712832,1033.85807 805.366991,1164.37314 409.573013,1057.94672 C13.7790351,951.520313 -56.5920629,760.042542 36.8475528,410.092238 C130.287168,60.141934 286.633009,-70.373136 682.426987,36.0532754 Z"/>
+</svg>

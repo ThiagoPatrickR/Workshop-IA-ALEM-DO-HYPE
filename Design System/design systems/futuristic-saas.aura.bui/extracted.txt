@@ -1,0 +1,12 @@
+--- HEAD ---
+<head>
+<script id="aura-supabase-token-firewall">(function () {
+  if (window.__AURA_SUPABASE_FIREWALL__) return;
+  window.__AURA_SUPABASE_FIREWALL__ = true;
+
+  var SUPABASE_HOST = "hoirqrkdgbmvpwutwuw...
+--- NAV ---
+<header class="fixed z-50 flex transition-all duration-500 mt-6 pr-4 pl-4 top-0 right-0 left-0 justify-center">
+<nav class="glass-panel overflow-visible w-full max-w-6xl border-white/5 border rounded-...
+--- HERO ---
+...

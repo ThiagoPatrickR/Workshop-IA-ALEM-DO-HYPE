@@ -1,0 +1,575 @@
+<html class="scroll-smooth antialiased" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Design System — AI Telemetry Platform</title>
+<script src="assets/resource_3fa48481346f.es"></script>
+<script src="assets/iconify-icon_e19829e7f0e8.js"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="assets/css2_34007987a15f.css" rel="stylesheet"/>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],mono:['JetBrains Mono','monospace']},colors:{base:'#F6F7F9',surface:'#FFFFFF',panel:'#F2F4F7',emerald:{400:'#34D399',500:'#10B981',600:'#059669'},cyan:{400:'#22D3EE'}},letterSpacing:{tighter:'-0.04em',tight:'-0.02em',widest:'0.1em'},boxShadow:{'subtle-up':'0 -4px 20px -10px rgba(0,0,0,0.05)','float':'0 20px 40px -15px rgba(0,0,0,0.05)','glow':'0 0 60px -15px rgba(16,185,129,0.25)'}}}}
+</script>
+<style>
+.tabular-data{font-variant-numeric:tabular-nums}
+.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+@keyframes animationIn{0%{opacity:0;transform:translateY(30px);filter:blur(8px)}100%{opacity:1;transform:translateY(0);filter:blur(0px)}}
+@keyframes sweep{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.radar-sweep{animation:sweep 4s linear infinite;background:conic-gradient(from 0deg,transparent 70%,rgba(16,185,129,0.1) 95%,rgba(16,185,129,0.4) 100%)}
+@keyframes micro-eq1{0%,100%{transform:scaleY(0.7)}50%{transform:scaleY(1.3)}}
+@keyframes micro-eq2{0%,100%{transform:scaleY(1.2)}50%{transform:scaleY(0.6)}}
+@keyframes micro-eq3{0%,100%{transform:scaleY(0.8)}50%{transform:scaleY(1.4)}}
+@keyframes tooltipFloat{0%,100%{transform:translate(-50%,calc(-100% - 12px))}50%{transform:translate(-50%,calc(-100% - 18px))}}
+@keyframes barPulse1{0%,100%{transform:scaleY(1)}50%{transform:scaleY(0.7)}}
+@keyframes barPulse2{0%,100%{transform:scaleY(1)}50%{transform:scaleY(0.5)}}
+@keyframes float-node{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-5px)}}
+</style>
+<link href="assets/css2_86e10c4bcbd4.css" id="all-fonts-link-font-geist" rel="stylesheet"/>
+<style>.font-geist{font-family:'Geist',sans-serif !important}</style>
+<style id="border-gradient-shared-style">
+[style*="--border-gradient"]::before{content:"";position:absolute;inset:0;padding:1px;border-radius:var(--border-radius-before,inherit);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;background:var(--border-gradient);pointer-events:none}
+</style>
+<style>
+.ds-nav{position:sticky;top:0;z-index:100;background:rgba(10,10,10,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.05);padding:0 24px}
+.ds-nav-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:4px;overflow-x:auto;height:52px}
+.ds-nav a{padding:6px 16px;font-size:13px;font-weight:500;color:#a3a3a3;border-radius:9999px;text-decoration:none;white-space:nowrap;transition:all 0.2s;font-family:'Geist',sans-serif}
+.ds-nav a:hover{color:#fafafa;background:rgba(255,255,255,0.06)}
+.ds-section{padding:80px 24px;max-width:1180px;margin:0 auto;width:100%}
+.ds-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#10B981;margin-bottom:8px;font-family:'Geist',sans-serif}
+.ds-heading{font-size:28px;font-weight:500;color:#fafafa;letter-spacing:-0.02em;margin-bottom:40px;font-family:'Geist',sans-serif}
+.ds-divider{height:1px;background:rgba(255,255,255,0.05);margin:0}
+.ds-type-row{display:flex;align-items:baseline;justify-content:space-between;padding:20px 0;border-bottom:1px solid rgba(255,255,255,0.05);gap:24px;flex-wrap:wrap}
+.ds-type-meta{font-size:11px;color:#525252;font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.ds-color-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.ds-swatch{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.05)}
+.ds-swatch-color{height:80px}
+.ds-swatch-info{padding:12px;background:#171717}
+.ds-swatch-name{font-size:12px;font-weight:600;color:#e5e5e5;font-family:'Geist',sans-serif}
+.ds-swatch-val{font-size:11px;color:#737373;font-family:'JetBrains Mono',monospace;margin-top:2px}
+.ds-group{margin-bottom:48px}
+.ds-group-label{font-size:13px;font-weight:600;color:#a3a3a3;margin-bottom:16px;font-family:'Geist',sans-serif;text-transform:uppercase;letter-spacing:0.06em}
+.ds-flex{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.ds-motion-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.ds-motion-card{border:1px solid rgba(255,255,255,0.05);border-radius:16px;padding:24px;background:#0a0a0a;display:flex;flex-direction:column;align-items:center;gap:16px}
+.ds-motion-label{font-size:11px;color:#737373;font-family:'JetBrains Mono',monospace;text-align:center}
+</style>
+</head>
+<body class="min-h-screen overflow-x-hidden selection:bg-emerald-100 selection:text-emerald-900 text-slate-900 font-sans bg-neutral-950 relative">
+<nav class="ds-nav">
+<div class="ds-nav-inner">
+<a href="#hero" style="color:#10B981;font-weight:700">DS</a>
+<a href="#hero">Hero</a>
+<a href="#typography">Typography</a>
+<a href="#colors">Colors</a>
+<a href="#components">Components</a>
+<a href="#layout">Layout</a>
+<a href="#motion">Motion</a>
+<a href="#icons">Icons</a>
+</div>
+</nav>
+
+<div class="min-h-screen flex flex-col w-full max-w-[1360px] mr-auto ml-auto relative shadow-sm items-center">
+<div id="hero">
+<main class="flex-1 flex flex-col z-10 w-full pr-6 pb-16 pl-6 relative items-center pt-16">
+<div class="flex flex-col z-10 overflow-hidden bg-neutral-900/40 w-full max-w-[1100px] rounded-none mr-auto mb-0 ml-auto pt-16 pr-6 pb-12 pl-6 relative shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-md items-center">
+<!-- Label -->
+<div class="inline-flex gap-2 border-white/[0.1] [animation:animationIn_0.8s_ease-out_0.2s_both] z-10 bg-neutral-950/80 border rounded-full mb-8 pt-1 pr-3 pb-1 pl-3 relative shadow-sm backdrop-blur-md items-center">
+<div class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-emerald-400"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</div>
+<span class="text-[11px] font-semibold uppercase tracking-widest font-geist text-neutral-300">Design System Reference</span>
+</div>
+<!-- Headline -->
+<h1 class="md:text-5xl lg:text-6xl leading-[1.1] [animation:animationIn_0.8s_ease-out_0.3s_both] text-4xl text-neutral-50 tracking-tight font-geist text-center max-w-[800px] z-10 mb-6 relative">
+Design System & Pattern<br class="hidden sm:block"/>Library — AI Telemetry
+</h1>
+<!-- Paragraph -->
+<p class="leading-relaxed [animation:animationIn_0.8s_ease-out_0.4s_both] md:text-lg text-base text-neutral-400 font-geist text-center max-w-[600px] z-10 mb-10 relative">
+A living reference of every typographic style, color token, UI component, layout pattern, and motion behavior extracted from the AI Telemetry Platform design.
+</p>
+<!-- CTAs -->
+<div class="z-10 flex flex-col gap-4 sm:w-auto sm:flex-row [animation:animationIn_0.8s_ease-out_0.5s_both] w-full mb-14 relative items-center justify-center">
+<a class="group flex w-full items-center justify-center gap-2 rounded-lg border border-[#009b81] bg-gradient-to-b from-[#00c9a7] to-[#009b81] px-6 py-2.5 text-sm font-medium shadow-md transition-all duration-200 hover:from-[#20d7b2] hover:to-[#00a88a] hover:shadow-lg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00c9a7] focus-visible:ring-offset-2 sm:w-auto text-white" href="#components">
+Explore Components
+<iconify-icon class="text-base transition-transform duration-200 group-hover:translate-x-1" icon="solar:arrow-right-linear"></iconify-icon>
+</a>
+<button class="font-geist flex w-full items-center justify-center rounded-lg border border-white/[0.1] px-6 py-2.5 text-sm font-medium shadow-sm transition-all duration-200 hover:shadow active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 sm:w-auto bg-neutral-950/80 backdrop-blur-md text-neutral-300 hover:bg-neutral-800 hover:text-white">
+View Typography
+</button>
+</div>
+<!-- Feature Indicators -->
+<div class="flex flex-col md:flex-row md:gap-8 [animation:animationIn_0.8s_ease-out_0.6s_both] z-10 text-xs font-medium relative items-center justify-center text-neutral-400">
+<div class="flex items-center gap-2 font-geist">
+<iconify-icon class="text-emerald-500 text-lg" icon="solar:chart-square-linear"></iconify-icon>
+Exact tokens, classes, and animations preserved
+</div>
+<div class="hidden md:block w-1 h-1 rounded-full bg-white/10"></div>
+<div class="flex items-center gap-2 font-geist">
+<iconify-icon class="text-emerald-500 text-lg" icon="solar:shield-warning-linear"></iconify-icon>
+Zero approximations — only original styles used
+</div>
+<div class="hidden md:block w-1 h-1 rounded-full bg-white/10"></div>
+<div class="flex items-center gap-2 font-geist">
+<iconify-icon class="text-emerald-500 text-lg" icon="solar:radar-linear"></iconify-icon>
+Self-documenting sections with live previews
+</div>
+</div>
+</div>
+</main>
+</div>
+<div class="ds-divider"></div>
+
+<section id="typography" class="ds-section">
+<p class="ds-label">1 — Typography</p>
+<h2 class="ds-heading">Type Scale & Hierarchy</h2>
+
+<div class="ds-type-row">
+<span class="ds-type-meta" style="min-width:100px">Heading 1</span>
+<h1 class="md:text-5xl lg:text-6xl leading-[1.1] text-4xl text-neutral-50 tracking-tight font-geist" style="flex:1">Monitor Every AI System</h1>
+<span class="ds-type-meta">text-4xl → 6xl / 1.1</span>
+</div>
+<div class="ds-type-row">
+<span class="ds-type-meta" style="min-width:100px">Heading 2</span>
+<h2 class="md:text-4xl lg:text-5xl leading-[1.15] text-3xl font-medium text-neutral-50 tracking-tight font-geist" style="flex:1">Built to monitor, detect, and respond</h2>
+<span class="ds-type-meta">text-3xl → 5xl / 1.15</span>
+</div>
+<div class="ds-type-row">
+<span class="ds-type-meta" style="min-width:100px">Heading 3</span>
+<h3 class="text-lg font-medium tracking-tight font-geist text-neutral-50" style="flex:1">AI Telemetry Throughput</h3>
+<span class="ds-type-meta">text-lg / tight</span>
+</div>
+<div class="ds-type-row">
+<span class="ds-type-meta" style="min-width:100px">Heading 4</span>
+<h3 class="text-2xl font-medium tracking-tight font-geist text-neutral-50" style="flex:1">Starter Plan</h3>
+<span class="ds-type-meta">text-2xl / tight</span>
+</div>
+<div class="ds-type-row">
+<span class="ds-type-meta" style="min-width:100px">Bold L</span>
+<span class="text-4xl font-medium tracking-tight text-emerald-500 tabular-data font-geist">+28.4%</span>
+<span class="ds-type-meta">text-4xl / medium</span>
+</div>
+<div class="ds-type-row">
+<span class="ds-type-meta" style="min-width:100px">Bold M</span>
+<span class="text-base font-medium font-geist text-neutral-50">Sarah Jenkins</span>
+<span class="ds-type-meta">text-base / medium</span>
+</div>
+<div class="ds-type-row">
+<span class="ds-type-meta" style="min-width:100px">Bold S</span>
+<span class="text-sm font-medium font-geist text-neutral-50">Start Free Trial</span>
+<span class="ds-type-meta">text-sm / medium</span>
+</div>
+<div class="ds-type-row">
+<span class="ds-type-meta" style="min-width:100px">Paragraph</span>
+<p class="leading-relaxed md:text-lg text-base text-neutral-400 font-geist" style="flex:1">A unified telemetry platform that helps engineering teams monitor AI agents, track infrastructure health.</p>
+<span class="ds-type-meta">text-base → lg / relaxed</span>
+</div>
+<div class="ds-type-row">
+<span class="ds-type-meta" style="min-width:100px">Regular M</span>
+<span class="text-sm leading-relaxed font-geist text-neutral-400">Aggregates agent events and system streams into one centralized layer.</span>
+<span class="ds-type-meta">text-sm / relaxed</span>
+</div>
+<div class="ds-type-row">
+<span class="ds-type-meta" style="min-width:100px">Regular S</span>
+<span class="text-xs font-geist text-neutral-500">VP Engineering, DataFlow</span>
+<span class="ds-type-meta">text-xs</span>
+</div>
+<div class="ds-type-row">
+<span class="ds-type-meta" style="min-width:100px">Eyebrow</span>
+<span class="text-xs font-semibold uppercase tracking-widest font-geist text-neutral-400">Platform Capabilities</span>
+<span class="ds-type-meta">text-xs / semibold / uppercase / widest</span>
+</div>
+<div class="ds-type-row">
+<span class="ds-type-meta" style="min-width:100px">Mono</span>
+<span class="text-[10px] font-mono font-medium text-neutral-400 uppercase tracking-wider">US-East</span>
+<span class="ds-type-meta">10px / mono / uppercase</span>
+</div>
+<div class="ds-type-row">
+<span class="ds-type-meta" style="min-width:100px">Display</span>
+<span class="text-[13vw] md:text-[14vw] lg:text-[80px] leading-[0.75] uppercase select-none font-bold tracking-tighter text-neutral-100">TELEMETRY</span>
+<span class="ds-type-meta">13vw → 165px / bold / tighter</span>
+</div>
+</section>
+<div class="ds-divider"></div>
+
+<section id="colors" class="ds-section">
+<p class="ds-label">2 — Colors & Surfaces</p>
+<h2 class="ds-heading">Color Tokens</h2>
+<div class="ds-color-grid"><div class="ds-swatch"><div class="ds-swatch-color" style="background:#0a0a0a"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Neutral 950</div><div class="ds-swatch-val">#0a0a0a</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#171717"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Neutral 900</div><div class="ds-swatch-val">#171717</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#262626"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Neutral 800</div><div class="ds-swatch-val">#262626</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#404040"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Neutral 700</div><div class="ds-swatch-val">#404040</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#525252"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Neutral 600</div><div class="ds-swatch-val">#525252</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#737373"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Neutral 500</div><div class="ds-swatch-val">#737373</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#a3a3a3"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Neutral 400</div><div class="ds-swatch-val">#a3a3a3</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#fafafa"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Neutral 50</div><div class="ds-swatch-val">#fafafa</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#10B981"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Emerald 500</div><div class="ds-swatch-val">#10B981</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#34D399"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Emerald 400</div><div class="ds-swatch-val">#34D399</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#059669"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Emerald 600</div><div class="ds-swatch-val">#059669</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#22D3EE"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Cyan 400</div><div class="ds-swatch-val">#22D3EE</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#f59e0b"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Amber 500</div><div class="ds-swatch-val">#f59e0b</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#fb923c"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Orange 400</div><div class="ds-swatch-val">#fb923c</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#3b82f6"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Blue 500</div><div class="ds-swatch-val">#3b82f6</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#8b5cf6"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Violet 500</div><div class="ds-swatch-val">#8b5cf6</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#ec4899"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Pink 500</div><div class="ds-swatch-val">#ec4899</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:#f97373"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Red 400</div><div class="ds-swatch-val">#f97373</div></div></div>
+</div>
+
+<div class="ds-group" style="margin-top:48px">
+<p class="ds-group-label">Backgrounds & Surfaces</p>
+<div class="ds-color-grid">
+<div class="ds-swatch"><div class="ds-swatch-color bg-neutral-950"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Page Background</div><div class="ds-swatch-val">bg-neutral-950</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color bg-neutral-900/40 backdrop-blur-md"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Section Glass</div><div class="ds-swatch-val">bg-neutral-900/40 blur</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color bg-neutral-950/80 backdrop-blur-md"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Header Glass</div><div class="ds-swatch-val">bg-neutral-950/80 blur</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:linear-gradient(to right,rgba(255,255,255,0.1),rgba(255,255,255,0))"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Card Surface</div><div class="ds-swatch-val">from-white/10 to-white/0</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color bg-neutral-950/50"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Inner Card</div><div class="ds-swatch-val">bg-neutral-950/50</div></div></div>
+</div>
+</div>
+
+<div class="ds-group">
+<p class="ds-group-label">Borders & Dividers</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="padding:16px;border:1px solid rgba(255,255,255,0.05);border-radius:12px;background:#0a0a0a"><span class="text-xs font-mono text-neutral-500">border-white/[0.05] — Default card border</span></div>
+<div style="padding:16px;border:1px solid rgba(255,255,255,0.1);border-radius:12px;background:#0a0a0a"><span class="text-xs font-mono text-neutral-500">border-white/[0.1] — Hover / active border</span></div>
+<div style="padding:16px;border:1px solid #262626;border-radius:12px;background:#0a0a0a"><span class="text-xs font-mono text-neutral-500">border-neutral-800 — Structural border</span></div>
+<div style="padding:16px;border:2px solid #10B981;border-radius:12px;background:#0a0a0a"><span class="text-xs font-mono text-neutral-500">border-emerald-500 — Accent border (stats)</span></div>
+</div>
+</div>
+
+<div class="ds-group">
+<p class="ds-group-label">Gradients</p>
+<div class="ds-color-grid">
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:linear-gradient(to bottom,#00c9a7,#009b81)"></div><div class="ds-swatch-info"><div class="ds-swatch-name">CTA Gradient</div><div class="ds-swatch-val">from-[#00c9a7] to-[#009b81]</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:linear-gradient(135deg,rgba(255,255,255,0.1),rgba(255,255,255,0))"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Border Gradient</div><div class="ds-swatch-val">135deg white/0.1→0</div></div></div>
+<div class="ds-swatch"><div class="ds-swatch-color" style="background:linear-gradient(to right,rgba(16,185,129,0.1),transparent)"></div><div class="ds-swatch-info"><div class="ds-swatch-name">Pro Card Gradient</div><div class="ds-swatch-val">emerald-500/10→transparent</div></div></div>
+</div>
+</div>
+</section>
+<div class="ds-divider"></div>
+
+<section id="components" class="ds-section">
+<p class="ds-label">3 — UI Components</p>
+<h2 class="ds-heading">Buttons, Cards, Badges & More</h2>
+
+<div class="ds-group">
+<p class="ds-group-label">Buttons</p>
+<div class="ds-flex">
+<a class="group flex items-center justify-center gap-2 rounded-lg border border-[#009b81] bg-gradient-to-b from-[#00c9a7] to-[#009b81] px-6 py-2.5 text-sm font-medium shadow-md transition-all duration-200 hover:from-[#20d7b2] hover:to-[#00a88a] hover:shadow-lg active:scale-95 text-white" href="#">
+Primary CTA
+<iconify-icon class="text-base transition-transform duration-200 group-hover:translate-x-1" icon="solar:arrow-right-linear"></iconify-icon>
+</a>
+<button class="font-geist flex items-center justify-center rounded-lg border border-white/[0.1] px-6 py-2.5 text-sm font-medium shadow-sm transition-all duration-200 hover:shadow active:scale-95 bg-neutral-950/80 backdrop-blur-md text-neutral-300 hover:bg-neutral-800 hover:text-white">
+Secondary
+</button>
+<a class="text-sm font-medium bg-neutral-100 px-5 py-2 rounded-full shadow-sm transition-transform duration-200 hover:-translate-y-[0.5px] font-geist hover:bg-white text-neutral-950" href="#">
+Header CTA
+</a>
+<button class="font-geist flex w-auto items-center justify-center rounded-lg border px-6 py-2.5 text-sm font-medium shadow-sm transition-all duration-200 hover:shadow active:scale-95 bg-white border-neutral-200 text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900">
+Light Button
+</button>
+<a class="hidden sm:block text-sm font-medium transition-colors font-geist text-neutral-400 hover:text-neutral-50" href="#">Text Link</a>
+</div>
+</div>
+
+<div class="ds-group">
+<p class="ds-group-label">Badges & Labels</p>
+<div class="ds-flex">
+<div class="inline-flex gap-2 border-white/[0.1] bg-neutral-950/80 border rounded-full pt-1 pr-3 pb-1 pl-3 shadow-sm backdrop-blur-md items-center">
+<div class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-emerald-400"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></div>
+<span class="text-[11px] font-semibold uppercase tracking-widest font-geist text-neutral-300">Status Badge</span>
+</div>
+<span class="flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-[11px] font-medium font-mono uppercase tracking-widest shadow-sm">
+<div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_#10B981] animate-pulse"></div>
+Live Forecast
+</span>
+<div class="text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full border font-geist shadow-sm bg-emerald-500/10 text-emerald-400 border-emerald-500/20">Save 53%</div>
+<div class="flex items-center gap-1.5">
+<div class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></div>
+<span class="text-[10px] uppercase tracking-wide font-semibold font-geist text-amber-600">Spike Detected</span>
+</div>
+</div>
+</div>
+
+<div class="ds-group">
+<p class="ds-group-label">Cards</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+<!-- Feature Card -->
+<div class="group flex flex-col border-white/[0.05] transition-all duration-300 hover:-translate-y-1 hover:border-neutral-700 bg-gradient-to-r from-white/10 to-white/0 rounded-[20px] pt-6 pr-6 pb-6 pl-6 shadow-sm" style="position:relative;--border-gradient:linear-gradient(90deg,rgba(255,255,255,0.1),rgba(255,255,255,0));--border-radius-before:20px">
+<h3 class="text-lg font-medium text-neutral-50 tracking-tight font-geist">Feature Card</h3>
+<p class="text-sm leading-relaxed font-geist mb-6 text-neutral-400">Hover to see the lift animation and border transition effect.</p>
+</div>
+<!-- Region Card -->
+<div class="p-5 rounded-xl bg-neutral-950/50 border border-white/[0.05] flex flex-col group hover:bg-neutral-950 transition-colors">
+<div class="flex justify-between items-center mb-4">
+<span class="text-[10px] font-mono font-medium text-neutral-400 uppercase tracking-wider">US-East</span>
+<span class="flex h-1.5 w-1.5 relative"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span></span>
+</div>
+<div class="flex items-end justify-between">
+<div class="text-3xl font-medium tracking-tight text-neutral-50 tabular-nums">12<span class="text-sm text-neutral-500 ml-1">ms</span></div>
+</div>
+<div class="mt-5 flex flex-col gap-2">
+<div class="flex justify-between text-[10px] text-neutral-500 font-mono"><span>CAPACITY</span><span>82%</span></div>
+<div class="w-full bg-neutral-800 rounded-full h-1"><div class="bg-emerald-500 h-1 rounded-full" style="width:82%"></div></div>
+</div>
+</div>
+<!-- Testimonial Card -->
+<div class="group flex flex-col border-white/[0.05] transition-all duration-300 hover:-translate-y-1 hover:border-neutral-700 bg-gradient-to-r from-white/10 to-white/0 z-10 rounded-[20px] shadow-[0_2px_14px_-4px_rgba(0,0,0,0.5)]" style="position:relative;--border-gradient:linear-gradient(90deg,rgba(255,255,255,0.1),rgba(255,255,255,0));--border-radius-before:20px">
+<div class="flex-1 flex flex-col z-10 pt-8 pr-8 pb-8 pl-8 relative">
+<p class="text-base leading-relaxed font-geist mb-8 flex-1 text-neutral-400">"Testimonial card with star rating and avatar pattern."</p>
+<div class="flex items-center gap-3 mt-auto">
+<div class="w-10 h-10 rounded-full border border-white/[0.08] bg-neutral-800"></div>
+<div><div class="text-sm font-medium font-geist text-neutral-50">Author Name</div><div class="text-xs font-geist text-neutral-500">Title, Company</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="ds-group">
+<p class="ds-group-label">FAQ / Accordion</p>
+<details class="group w-full border border-white/[0.05] rounded-[20px] shadow-[0_2px_14px_-4px_rgba(0,0,0,0.5)] hover:border-white/[0.1] hover:bg-white/[0.02] transition-all duration-300 bg-neutral-900/40 backdrop-blur-sm" open="">
+<summary class="flex w-full items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden text-base md:text-lg font-medium font-geist outline-none p-5 lg:p-6 text-neutral-50">
+How does the accordion component work?
+<span class="group-open:rotate-45 transition-transform duration-300 ml-4 shrink-0 flex items-center justify-center text-neutral-500 group-hover:text-emerald-500">
+<svg class="lucide lucide-plus" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="20"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</span>
+</summary>
+<div class="text-base font-geist leading-relaxed px-5 lg:px-6 pb-5 lg:pb-6 pr-8 lg:pr-12 pt-0 -mt-2 text-neutral-400">
+Uses the native &lt;details&gt; element with Tailwind group utilities. The plus icon rotates 45° on open via <code class="text-emerald-400">group-open:rotate-45</code>.
+</div>
+</details>
+</div>
+
+<div class="ds-group">
+<p class="ds-group-label">Progress Bars</p>
+<div style="display:flex;flex-direction:column;gap:16px;max-width:400px">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-[10px] font-mono"><span class="text-neutral-500 uppercase tracking-widest font-semibold">CPU</span><span class="tabular-nums text-neutral-300">64%</span></div>
+<div class="w-full rounded-full h-1.5 overflow-hidden bg-neutral-800"><div class="h-full rounded-full w-[64%] bg-neutral-600"></div></div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-[10px] font-mono"><span class="text-neutral-500 uppercase tracking-widest font-semibold">RAM</span><span class="text-emerald-500 tabular-nums font-medium">42%</span></div>
+<div class="w-full rounded-full h-1.5 overflow-hidden bg-neutral-800"><div class="bg-emerald-500/80 h-full rounded-full w-[42%]"></div></div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-[10px] font-mono"><span class="text-amber-500 uppercase tracking-widest font-semibold">I/O</span><span class="text-amber-500 tabular-nums font-bold">91%</span></div>
+<div class="w-full rounded-full h-1.5 overflow-hidden bg-neutral-800"><div class="bg-amber-500 h-full rounded-full w-[91%]"></div></div>
+</div>
+</div>
+</div>
+
+<div class="ds-group">
+<p class="ds-group-label">Toggle / Switch</p>
+<div class="ds-flex">
+<div class="flex items-center p-1 border border-white/[0.05] rounded-full shadow-sm bg-neutral-950">
+<button class="px-6 py-2 rounded-full text-sm font-medium transition-all font-geist shadow-[0_2px_8px_-2px_rgba(0,0,0,0.5)] border border-white/[0.05] text-white bg-neutral-800">Annually</button>
+<button class="px-6 py-2 rounded-full text-sm font-medium transition-all font-geist text-neutral-400 hover:text-neutral-200">Monthly</button>
+</div>
+</div>
+</div>
+</section>
+<div class="ds-divider"></div>
+
+<section id="layout" class="ds-section">
+<p class="ds-label">4 — Layout & Spacing</p>
+<h2 class="ds-heading">Containers, Grids & Section Patterns</h2>
+
+<div class="ds-group">
+<p class="ds-group-label">Container Widths</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="max-width:1360px;width:100%;background:#171717;border:1px dashed #262626;padding:12px 16px;border-radius:8px"><span class="text-xs font-mono text-neutral-500">max-w-[1360px] — Page wrapper</span></div>
+<div style="max-width:1180px;width:100%;background:#171717;border:1px dashed #262626;padding:12px 16px;border-radius:8px"><span class="text-xs font-mono text-neutral-500">max-w-[1180px] — Content sections</span></div>
+<div style="max-width:1100px;width:100%;background:#171717;border:1px dashed #262626;padding:12px 16px;border-radius:8px"><span class="text-xs font-mono text-neutral-500">max-w-[1100px] — Hero / Dashboard</span></div>
+<div style="max-width:800px;width:100%;background:#171717;border:1px dashed #262626;padding:12px 16px;border-radius:8px"><span class="text-xs font-mono text-neutral-500">max-w-[800px] — Headline text / FAQ</span></div>
+<div style="max-width:600px;width:100%;background:#171717;border:1px dashed #262626;padding:12px 16px;border-radius:8px"><span class="text-xs font-mono text-neutral-500">max-w-[600px] — Subhead / paragraph</span></div>
+</div>
+</div>
+
+<div class="ds-group">
+<p class="ds-group-label">Section Header Pattern — Two-Column Editorial</p>
+<div class="flex flex-col md:flex-row items-start justify-between gap-8 md:gap-16 p-6 rounded-xl border border-white/[0.05] bg-neutral-900/40">
+<div class="flex-1 w-full max-w-[600px]">
+<div class="flex items-center gap-2 mb-6">
+<div class="relative flex h-1.5 w-1.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-emerald-400"></span><span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span></div>
+<span class="text-xs font-semibold uppercase tracking-widest font-geist text-neutral-400">Section Eyebrow</span>
+</div>
+<h2 class="md:text-4xl lg:text-5xl leading-[1.15] text-3xl font-medium text-neutral-50 tracking-tight font-geist">Section heading spans the left column</h2>
+</div>
+<div class="flex-1 w-full max-w-[480px] md:mt-12">
+<p class="leading-relaxed text-base text-neutral-400 font-geist">Supporting paragraph sits in the right column with a top margin offset for visual rhythm.</p>
+</div>
+</div>
+</div>
+
+<div class="ds-group">
+<p class="ds-group-label">Grid Patterns</p>
+<div style="display:flex;flex-direction:column;gap:24px">
+<div>
+<span class="text-xs font-mono text-neutral-500 mb-2 block">4-column stats grid — grid-cols-2 lg:grid-cols-4</span>
+<div class="grid grid-cols-2 lg:grid-cols-4 w-full gap-x-2 gap-y-2">
+<div class="flex flex-col gap-2 py-4 pl-4 border-l-2 border-emerald-500"><span class="text-xs font-medium font-geist uppercase tracking-widest text-neutral-400">Metric A</span><span class="text-3xl font-medium tracking-tight tabular-nums font-geist text-neutral-50">4,210+</span></div>
+<div class="flex flex-col gap-2 py-4 pl-4 border-l-2 border-neutral-800"><span class="text-xs font-medium font-geist uppercase tracking-widest text-neutral-400">Metric B</span><span class="text-3xl font-medium tracking-tight tabular-nums font-geist text-neutral-50">124.8</span></div>
+<div class="flex flex-col gap-2 py-4 pl-4 border-l-2 border-neutral-800"><span class="text-xs font-medium font-geist uppercase tracking-widest text-neutral-400">Metric C</span><span class="text-3xl font-medium tracking-tight tabular-nums font-geist text-neutral-50">99.98%</span></div>
+<div class="flex flex-col gap-2 py-4 pl-4 border-l-2 border-neutral-800"><span class="text-xs font-medium font-geist uppercase tracking-widest text-neutral-400">Metric D</span><span class="text-3xl font-medium tracking-tight tabular-nums font-geist text-neutral-50">32</span></div>
+</div>
+</div>
+<div>
+<span class="text-xs font-mono text-neutral-500 mb-2 block">3-column card grid — grid-cols-1 lg:grid-cols-3</span>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+<div class="rounded-[20px] bg-neutral-900/40 border border-white/[0.05] p-6 h-24 flex items-center justify-center"><span class="text-xs font-mono text-neutral-600">Col 1</span></div>
+<div class="rounded-[20px] bg-neutral-900/40 border border-white/[0.05] p-6 h-24 flex items-center justify-center"><span class="text-xs font-mono text-neutral-600">Col 2</span></div>
+<div class="rounded-[20px] bg-neutral-900/40 border border-white/[0.05] p-6 h-24 flex items-center justify-center"><span class="text-xs font-mono text-neutral-600">Col 3</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="ds-divider"></div>
+
+<section id="motion" class="ds-section">
+<p class="ds-label">5 — Motion & Interaction</p>
+<h2 class="ds-heading">Animation Classes & Behaviors</h2>
+
+<div class="ds-motion-grid">
+<div class="ds-motion-card">
+<div class="w-16 h-16 rounded-xl bg-neutral-800 border border-white/[0.05]" style="animation:animationIn 0.8s ease-out 0.1s both"></div>
+<div class="ds-motion-label">animationIn<br/>0.8s ease-out + blur</div>
+</div>
+<div class="ds-motion-card">
+<div class="relative flex h-4 w-4"><span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-emerald-400"></span><span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500"></span></div>
+<div class="ds-motion-label">animate-ping<br/>Status indicator</div>
+</div>
+<div class="ds-motion-card">
+<div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
+<div class="ds-motion-label">animate-pulse<br/>Live dot</div>
+</div>
+<div class="ds-motion-card">
+<div class="w-16 h-16 rounded-full border-2 border-neutral-700 relative flex items-center justify-center">
+<div class="absolute inset-0 rounded-full radar-sweep"></div>
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+</div>
+<div class="ds-motion-label">radar-sweep<br/>4s linear infinite</div>
+</div>
+<div class="ds-motion-card">
+<div class="flex items-end gap-[3px] h-12 w-24">
+<div class="flex-1 rounded-t-[2px] bg-emerald-500/70 h-[65%]" style="transform-origin:center bottom;animation:micro-eq1 1.3s ease-in-out 0.3s infinite"></div>
+<div class="flex-1 rounded-t-[2px] bg-cyan-400/60 h-[45%]" style="transform-origin:center bottom;animation:micro-eq2 1.5s ease-in-out 0.2s infinite"></div>
+<div class="flex-1 rounded-t-[2px] bg-emerald-500/80 h-[95%]" style="transform-origin:center bottom;animation:micro-eq3 1.4s ease-in-out 0.1s infinite"></div>
+<div class="flex-1 rounded-t-[2px] bg-neutral-800 h-[40%]" style="transform-origin:center bottom;animation:micro-eq1 1.6s ease-in-out 0.4s infinite"></div>
+<div class="flex-1 rounded-t-[2px] bg-cyan-400/70 h-[75%]" style="transform-origin:center bottom;animation:micro-eq2 1.4s ease-in-out 0.5s infinite"></div>
+</div>
+<div class="ds-motion-label">micro-eq 1/2/3<br/>Telemetry bars</div>
+</div>
+<div class="ds-motion-card">
+<div class="group/hover w-20 h-14 rounded-xl bg-gradient-to-r from-white/10 to-white/0 border border-white/[0.05] transition-all duration-300 hover:-translate-y-1 hover:border-neutral-700 cursor-pointer flex items-center justify-center">
+<span class="text-[10px] text-neutral-500 font-mono">hover me</span>
+</div>
+<div class="ds-motion-label">hover:-translate-y-1<br/>Card lift 300ms</div>
+</div>
+<div class="ds-motion-card">
+<button class="px-4 py-2 rounded-lg bg-gradient-to-b from-[#00c9a7] to-[#009b81] text-white text-xs font-medium transition-all duration-200 active:scale-95 hover:shadow-lg border border-[#009b81]">active:scale-95</button>
+<div class="ds-motion-label">active:scale-95<br/>Button press</div>
+</div>
+<div class="ds-motion-card">
+<div class="w-10 h-10 rounded-full border border-emerald-500/30 bg-neutral-900 flex items-center justify-center relative" style="animation:float-node 6s ease-in-out infinite">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+</div>
+<div class="ds-motion-label">float-node<br/>6s ease-in-out</div>
+</div>
+</div>
+</section>
+<div class="ds-divider"></div>
+
+<section id="icons" class="ds-section">
+<p class="ds-label">6 — Icons</p>
+<h2 class="ds-heading">Iconify (Solar Linear Set)</h2>
+<p class="text-sm text-neutral-400 font-geist mb-8">All icons use the <code class="text-emerald-400 text-xs">&lt;iconify-icon&gt;</code> web component with the Solar Linear icon set. Default size is text-lg/text-xl.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px">
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/[0.05] bg-neutral-950/50">
+<iconify-icon class="text-emerald-500 text-2xl" icon="solar:chart-square-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-500">chart-square</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/[0.05] bg-neutral-950/50">
+<iconify-icon class="text-emerald-500 text-2xl" icon="solar:shield-warning-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-500">shield-warning</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/[0.05] bg-neutral-950/50">
+<iconify-icon class="text-emerald-500 text-2xl" icon="solar:radar-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-500">radar</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/[0.05] bg-neutral-950/50">
+<iconify-icon class="text-emerald-500 text-2xl" icon="solar:arrow-right-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-500">arrow-right</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/[0.05] bg-neutral-950/50">
+<iconify-icon class="text-emerald-500 text-2xl" icon="solar:magnifer-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-500">magnifer</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/[0.05] bg-neutral-950/50">
+<iconify-icon class="text-emerald-500 text-2xl" icon="solar:widget-5-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-500">widget-5</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/[0.05] bg-neutral-950/50">
+<iconify-icon class="text-emerald-500 text-2xl" icon="solar:cpu-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-500">cpu</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/[0.05] bg-neutral-950/50">
+<iconify-icon class="text-emerald-500 text-2xl" icon="solar:graph-up-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-500">graph-up</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/[0.05] bg-neutral-950/50">
+<iconify-icon class="text-emerald-500 text-2xl" icon="solar:shield-check-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-500">shield-check</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/[0.05] bg-neutral-950/50">
+<iconify-icon class="text-emerald-500 text-2xl" icon="solar:code-circle-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-500">code-circle</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/[0.05] bg-neutral-950/50">
+<iconify-icon class="text-emerald-500 text-2xl" icon="solar:settings-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-500">settings</span>
+</div>
+<div class="flex flex-col items-center gap-3 p-4 rounded-xl border border-white/[0.05] bg-neutral-950/50">
+<iconify-icon class="text-amber-500 text-2xl" icon="solar:danger-triangle-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-500">danger-triangle</span>
+</div>
+</div>
+
+<div class="ds-group" style="margin-top:32px">
+<p class="ds-group-label">Size Variants & Color Inheritance</p>
+<div class="ds-flex" style="gap:24px">
+<div class="flex flex-col items-center gap-2">
+<iconify-icon class="text-emerald-500 text-sm" icon="solar:chart-square-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-600">text-sm</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<iconify-icon class="text-emerald-500 text-lg" icon="solar:chart-square-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-600">text-lg</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<iconify-icon class="text-emerald-500 text-xl" icon="solar:chart-square-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-600">text-xl</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<iconify-icon class="text-emerald-500 text-2xl" icon="solar:chart-square-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-600">text-2xl</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<iconify-icon class="text-neutral-500 text-xl" icon="solar:chart-square-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-600">neutral</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<iconify-icon class="text-amber-500 text-xl" icon="solar:chart-square-linear"></iconify-icon>
+<span class="text-[10px] font-mono text-neutral-600">amber</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer style="padding:48px 24px;text-align:center">
+<p class="text-xs font-geist text-neutral-600">Design System extracted from AI Telemetry Platform — All styles are exact references, not approximations.</p>
+</footer>
+
+</body></html>
