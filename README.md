@@ -52,6 +52,22 @@ Há mais de dois anos, Thiago projeta agentes de IA e softwares em produção em
 
 ## Clone este Repositório
 
+### 1. Instale o Git
+
+**Windows:** baixe e instale em [git-scm.com/download/win](https://git-scm.com/download/win)
+
+**macOS:**
+```bash
+brew install git
+```
+
+**Linux (Ubuntu/Debian):**
+```bash
+sudo apt update && sudo apt install -y git
+```
+
+### 2. Clone o repositório
+
 ```bash
 git clone https://github.com/ThiagoPatrickR/Workshop-IA-ALEM-DO-HYPE.git
 cd Workshop-IA-ALEM-DO-HYPE
